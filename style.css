@@ -727,3 +727,74 @@ body.night-mode .border-link:hover {
     background-color: #C6A76A;
     color: #102C26;
 }
+/* Mobile layout refinements */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding: 15px 5%;
+        gap: 12px;
+        justify-content: space-between;
+    }
+
+    .brand {
+        width: 100%;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    .main-nav {
+        gap: 15px;
+    }
+
+    #theme-toggle {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 0;
+        padding: 30px 5% 70vw;
+        background-color: #102C26;
+        background-size: 100% 100%, 100% auto;
+        background-position: center, center bottom;
+        background-repeat: no-repeat;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: none;
+    }
+
+    .hero h1 {
+        font-size: clamp(28px, 7vw, 40px);
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .search-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-row input,
+    .search-btn {
+        width: 100%;
+    }
+
+    .region-filters {
+        gap: 8px;
+    }
+
+    .region-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .countries-grid {
+        grid-template-columns: 1fr;
+    }
+}
