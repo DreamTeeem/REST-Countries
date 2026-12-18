@@ -55,8 +55,16 @@ function createStamp(stamp) {
     `;
 
     const flag = item.querySelector('.stamp-flag');
-    flag.src = stamp.flag;
     flag.alt = `Flag of ${stamp.name}`;
+
+    // If the saved flag link is broken, try the backup image once
+    flag.addEventListener('error', () => {
+        if (stamp.flagBackup && flag.src !== stamp.flagBackup) {
+            flag.src = stamp.flagBackup;
+        }
+    }, { once: true });
+
+    flag.src = stamp.flag;
 
     item.querySelector('.stamp-name').textContent = stamp.name;
     item.querySelector('.stamp-region').textContent = stamp.region;

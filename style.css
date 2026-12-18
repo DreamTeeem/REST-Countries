@@ -1808,3 +1808,31 @@ body.night-mode .discover-trail [aria-current] {
 body.night-mode .discover-toolbar .back-link:disabled:hover {
     color: #C6A76A;
 }
+
+/* Country data source note (live API or data.json fallback) */
+
+.data-source-note {
+    font-size: 13px;
+    margin: 0 0 16px;
+}
+
+.data-source-note a {
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.data-source-note a:focus-visible {
+    outline: 3px solid #C6A76A;
+    outline-offset: 3px;
+}
+
+.data-source-note.is-fallback {
+    padding: 8px 14px;
+    border-left: 4px solid #C6A76A;
+    background-color: #FFFFFF;
+    border-radius: 6px;
+}
+
+body.night-mode .data-source-note.is-fallback {
+    background-color: #102C26;
+}

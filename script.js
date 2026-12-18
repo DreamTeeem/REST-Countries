@@ -131,18 +131,22 @@ updatePassportCount();
 window.addEventListener('pageshow', updatePassportCount);
 
 async function fetchCountries() {
+
+    countryStatus.textContent = 'Loading destinations...';
+
     try {
-        const response = await fetch('./data.json');
+        // getCountries() is in country-data.js (live API with data.json fallback)
+        const result = await getCountries();
 
-        if (!response.ok) {
-            throw new Error('Unable to load country data');
-        }
+        allCountries = result.countries;
 
-        allCountries = await response.json();
+        displayDataSource('data-source', result.source);
 
         displayPage();
 
     } catch (error) {
+        countryStatus.textContent =
+            'Destinations could not be loaded. Please refresh the page to try again.';
         console.error(error);
     }
 }
@@ -170,8 +174,7 @@ function displayCountries(countries) {
 
         const flag = card.querySelector('.country-flag');
 
-        flag.src = country.flags.png;
-        flag.alt = `Flag of ${country.name}`;
+        setFlagImage(flag, country);
 
         card.querySelector('h3').textContent = country.name;
 

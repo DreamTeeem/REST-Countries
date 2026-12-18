@@ -45,6 +45,7 @@ function collectPassportStamp(country) {
         code: country.alpha3Code,
         name: country.name,
         flag: country.flags.png,
+        flagBackup: country.flags.backup || '',
         region: country.region,
         capital: country.capital || '',
         date: new Date().toISOString()
