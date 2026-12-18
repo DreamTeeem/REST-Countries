@@ -108,6 +108,28 @@ regionButtons.forEach(button => {
 
 });
 
+// Digital passport counter (uses getPassportStamps from passport-storage.js)
+function updatePassportCount() {
+
+    const passportCount = document.getElementById('passport-count');
+    const passportLabel = document.getElementById('passport-count-label');
+
+    const totalStamps = getPassportStamps().length;
+
+    passportCount.textContent = totalStamps;
+
+    passportLabel.textContent = totalStamps === 1
+        ? 'Destination Explored'
+        : 'Destinations Explored';
+
+}
+
+updatePassportCount();
+
+// 'pageshow' also runs when the user returns with the Back button,
+// so the count stays up to date after collecting a new stamp.
+window.addEventListener('pageshow', updatePassportCount);
+
 async function fetchCountries() {
     try {
         const response = await fetch('./data.json');

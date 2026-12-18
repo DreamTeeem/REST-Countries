@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DreamTeem Global | Explore the World</title>
     <link rel="stylesheet" href="style.css">
-    <script src="./theme.js" defer></script>
-    <script src="./script.js" defer></script>
+    <script src="theme.js" defer></script>
+    <script src="passport-storage.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -20,6 +21,7 @@
         <nav class="main-nav" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="#destinations">Explore</a>
+            <a href="passport.html">My Passport</a>
         </nav>
 
         <button type="button" id="theme-toggle" aria-pressed="false">
@@ -44,7 +46,22 @@
             </div>
 
         </section>
-        
+
+        <section class="passport-spotlight" aria-labelledby="passport-title">
+
+            <h2 id="passport-title">My Digital Passport</h2>
+
+            <p>
+                <span id="passport-count">0</span>
+                <span id="passport-count-label">Destinations Explored</span>
+            </p>
+
+            <a href="passport.html" class="btn-secondary">
+                View Passport
+            </a>
+
+        </section>
+
         <section id="destinations" class="destinations">
 
             <h2>Discover Destinations</h2>
@@ -120,7 +137,6 @@
         </p>
 
     </footer>
-    <script src="script.js"></script>
 </body>
 
 </html>
