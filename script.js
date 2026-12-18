@@ -85,6 +85,27 @@ searchForm.addEventListener('submit', (event) => {
     displayPage();
 
 });
+regionButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        selectedRegion = button.dataset.region;
+
+        currentPage = 1;
+
+        regionButtons.forEach(regionButton => {
+            regionButton.classList.remove('active');
+            regionButton.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+
+        displayPage();
+
+    });
+
+});
 async function fetchCountries() {
     try {
         const response = await fetch('./data.json');
