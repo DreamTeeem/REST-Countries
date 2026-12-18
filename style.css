@@ -470,3 +470,33 @@ a {
     outline: 3px solid #C6A76A;
     outline-offset: 4px;
 }
+/* Fix destination controls spacing */
+
+.destination-controls {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 20px;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 20px;
+}
+
+.destination-controls .search-container {
+    flex: none;
+    width: 100%;
+    margin: 0;
+}
+
+.region-filters {
+    margin: 0;
+    padding: 0;
+}
+
+#country-status {
+    margin: 0 0 16px;
+}
+
+.countries-grid {
+    margin-top: 0;
+}
