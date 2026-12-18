@@ -11,10 +11,10 @@ const searchForm = document.getElementById('search-form');
 const countrySearch = document.getElementById('country-search');
 const regionButtons = document.querySelectorAll('.region-btn');
 const countryStatus = document.getElementById('country-status');
-const themeToggle = document.getElementById('theme-toggle');
 
 let searchTerm = '';
 let selectedRegion = '';
+
 function getFilteredCountries() {
     return allCountries.filter(country => {
 
@@ -107,30 +107,7 @@ regionButtons.forEach(button => {
     });
 
 });
-function applyTheme(isNightMode) {
 
-    document.body.classList.toggle('night-mode', isNightMode);
-
-    themeToggle.textContent = isNightMode
-        ? 'Day Mode'
-        : 'Night Mode';
-
-    themeToggle.setAttribute('aria-pressed', String(isNightMode));
-
-    localStorage.setItem(
-        'dreamteem-theme',
-        isNightMode ? 'night' : 'day'
-    );
-
-}
-themeToggle.addEventListener('click', () => {
-
-    const isNightMode =
-        !document.body.classList.contains('night-mode');
-
-    applyTheme(isNightMode);
-
-});
 async function fetchCountries() {
     try {
         const response = await fetch('./data.json');

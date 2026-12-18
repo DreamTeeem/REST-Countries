@@ -575,3 +575,98 @@ body.night-mode .search-container #country-search {
     color: #FAF7F0;
     border-color: #C6A76A;
 }
+/* Destination details page */
+
+.destination-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0 60px;
+    min-height: 60vh;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #C6A76A;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 30px;
+    color: #143D35;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    background-color: #143D35;
+    color: #C6A76A;
+}
+
+.destination-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: 40px;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border: 1px solid #C6A76A;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.destination-flag {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.destination-information h1 {
+    margin: 0 0 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #C6A76A;
+}
+
+.destination-information p {
+    margin: 12px 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+
+    .destination-page {
+        padding: 25px 0 40px;
+    }
+
+    .destination-overview {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 25px;
+    }
+
+}
+/* Night Mode destination details */
+
+body.night-mode .destination-overview {
+    background-color: #102C26;
+    color: #FAF7F0;
+    border-color: #C6A76A;
+}
+
+body.night-mode .destination-information h1 {
+    color: #C6A76A;
+}
+
+body.night-mode .destination-information p {
+    color: #FAF7F0;
+}
+
+body.night-mode .back-link {
+    color: #C6A76A;
+    border-color: #C6A76A;
+}
+
+body.night-mode .back-link:hover {
+    background-color: #C6A76A;
+    color: #102C26;
+}
