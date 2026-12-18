@@ -34,6 +34,7 @@ async function loadDestination() {
         displayDestination(country);
         displayBorderCountries(country, countries);
         setupPassportButton(country);
+        setupCurrencySection(country);
         document.title = `DreamTeem Global | ${country.name}`;
 
     } catch (error) {
@@ -74,6 +75,36 @@ function displayDestination(country) {
             </div>
 
         </div>
+
+        <section class="travel-section" aria-labelledby="currency-title">
+
+            <h2 id="currency-title">Currency Comparison</h2>
+
+            <ul id="currency-list" class="currency-list"></ul>
+
+            <form id="currency-converter" class="currency-converter">
+
+                <div class="converter-field">
+                    <label for="usd-amount">Amount in US Dollars (USD)</label>
+                    <input type="number" id="usd-amount" min="0" step="any" value="100" inputmode="decimal">
+                </div>
+
+                <div class="converter-field" id="currency-select-group">
+                    <label for="currency-select">Compare with</label>
+                    <select id="currency-select"></select>
+                </div>
+
+            </form>
+
+            <p id="currency-result" class="currency-result" role="status"></p>
+
+            <p class="source-note" id="currency-source">
+                <span id="rate-date"></span>
+                <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+            </p>
+
+        </section>
+
         <section class="border-section" aria-labelledby="border-title">
 
     <h2 id="border-title">Continue Your Journey</h2>
@@ -107,7 +138,9 @@ function displayDestination(country) {
         country.languages?.map(language => language.name).join(', ') || 'N/A';
 
     document.getElementById('currencies').textContent =
-        country.currencies?.map(currency => currency.name).join(', ') || 'N/A';
+        country.currencies
+            ?.map(currency => currency.code ? `${currency.name} (${currency.code})` : currency.name)
+            .join(', ') || 'N/A';
 
     document.getElementById('domain').textContent =
         country.topLevelDomain?.join(', ') || 'N/A';
