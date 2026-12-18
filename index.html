@@ -9,6 +9,7 @@
     <script src="theme.js" defer></script>
     <script src="passport-storage.js" defer></script>
     <script src="country-data.js" defer></script>
+    <script src="founders.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
@@ -140,6 +141,54 @@
         </p>
 
     </footer>
+
+    <!-- Easter egg: The Founder's Destination (opens when searching "Philadelphia") -->
+    <dialog id="founders-dialog" class="founders-dialog" aria-labelledby="founders-title">
+
+        <button type="button" class="founders-close" data-close-founders aria-label="Close">
+            &times;
+        </button>
+
+        <!-- theme.js adds "night-mode" to <body>; CSS shows the matching photo -->
+        <img class="founders-photo founders-photo-day" src="assets/founders/philadelphia-day.jpg"
+            alt="Philadelphia skyline in daylight from the South Street Bridge, with One Liberty Place and Two Liberty Place above the Schuylkill River"
+            width="1280" height="533" loading="lazy">
+
+        <img class="founders-photo founders-photo-night" src="assets/founders/philadelphia-night.jpg"
+            alt="Philadelphia skyline lit up at night from the South Street Bridge, reflected in the Schuylkill River"
+            width="1280" height="533" loading="lazy">
+
+        <div class="founders-content">
+
+            <p class="founders-kicker">Secret Destination Unlocked</p>
+
+            <h2 id="founders-title">Every Dream Starts Somewhere</h2>
+
+            <p class="founders-place">Philadelphia, Pennsylvania</p>
+
+            <p>
+                You've discovered the hometown of Fatima Edmonds, the creator of DreamTeem Global.
+            </p>
+
+            <p>
+                A journey inspired by hospitality, creativity, technology and the belief that
+                we can achieve more together.
+            </p>
+
+            <p class="founders-motto">DreamTeem &mdash; Work Smarter Together.</p>
+
+            <button type="button" class="btn-primary founders-continue" data-close-founders>
+                Continue Exploring
+            </button>
+
+            <p class="founders-credit">
+                Photos: King of Hearts, Wikimedia Commons,
+                <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
+            </p>
+
+        </div>
+
+    </dialog>
 </body>
 
 </html>

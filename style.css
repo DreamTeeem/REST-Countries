@@ -1836,3 +1836,155 @@ body.night-mode .discover-toolbar .back-link:disabled:hover {
 body.night-mode .data-source-note.is-fallback {
     background-color: #102C26;
 }
+
+/* Easter egg: The Founder's Destination popup */
+
+.founders-dialog {
+    width: min(92vw, 640px);
+    max-height: 92vh;
+    padding: 0;
+    overflow: auto;
+    border: 3px solid #C6A76A;
+    border-radius: 16px;
+    background-color: #FAF7F0;
+    color: #182823;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.founders-dialog[open] {
+    animation: founders-fade-in 0.5s ease-out;
+}
+
+.founders-dialog::backdrop {
+    background-color: rgba(11, 23, 21, 0.7);
+}
+
+@keyframes founders-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Show the photo that matches the theme set by theme.js */
+.founders-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 3px solid #C6A76A;
+}
+
+.founders-photo-night,
+body.night-mode .founders-photo-day {
+    display: none;
+}
+
+body.night-mode .founders-photo-night {
+    display: block;
+}
+
+.founders-content {
+    padding: 25px clamp(20px, 5vw, 45px) 20px;
+}
+
+.founders-kicker {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9A7B3F;
+}
+
+.founders-content h2 {
+    margin: 10px 0 6px;
+    font-size: clamp(24px, 5vw, 34px);
+}
+
+.founders-place {
+    margin: 0 0 15px;
+    font-weight: 600;
+    color: #143D35;
+}
+
+.founders-motto {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    color: #143D35;
+}
+
+.founders-continue {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.founders-continue:focus-visible,
+.founders-close:focus-visible,
+.founders-credit a:focus-visible {
+    outline: 3px solid #143D35;
+    outline-offset: 3px;
+}
+
+.founders-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #C6A76A;
+    border-radius: 50%;
+    background-color: rgba(20, 61, 53, 0.85);
+    color: #C6A76A;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.founders-close:hover {
+    background-color: #C6A76A;
+    color: #143D35;
+}
+
+.founders-credit {
+    margin: 18px 0 0;
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.founders-credit a {
+    text-decoration: underline;
+}
+
+body.night-mode .founders-dialog {
+    background-color: #102C26;
+    color: #FAF7F0;
+}
+
+body.night-mode .founders-kicker,
+body.night-mode .founders-place,
+body.night-mode .founders-motto {
+    color: #C6A76A;
+}
+
+body.night-mode .founders-continue:focus-visible,
+body.night-mode .founders-close:focus-visible,
+body.night-mode .founders-credit a:focus-visible {
+    outline-color: #FAF7F0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .founders-dialog[open] {
+        animation: none;
+    }
+
+}

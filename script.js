@@ -79,6 +79,13 @@ searchForm.addEventListener('submit', (event) => {
 
     event.preventDefault();
 
+    // Easter egg (founders.js): show the surprise popup and keep the
+    // current destination list as it is
+    if (isFoundersSearch(countrySearch.value)) {
+        openFoundersPopup();
+        return;
+    }
+
     searchTerm = countrySearch.value.trim();
 
     currentPage = 1;

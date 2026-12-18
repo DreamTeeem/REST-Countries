@@ -55,6 +55,14 @@ DreamTeem Global is a travel-agency style country explorer built with semantic H
 - Works with mouse, touch and keyboard. Every hotspot is also listed as a text button under **In This Photo**.
 - Hotspots were placed by hand. **The app does not use automatic object recognition.**
 
+### Easter egg: The Founder's Destination
+
+- Search for **Philadelphia** with the homepage search bar (press Search or Enter). Capital letters and extra spaces are ignored.
+- A surprise popup, "Secret Destination Unlocked", shows the founder's hometown, Philadelphia, Pennsylvania.
+- It shows a daytime or nighttime photo of the Philadelphia skyline from the South Street Bridge, matching the current Day or Night Mode set by `theme.js`.
+- Built with the HTML `<dialog>` element. It closes with the × button, **Continue Exploring**, the Escape key, or a click outside the popup. Keyboard focus stays inside the popup while it's open.
+- Philadelphia is not added to `data.json`, and every other search works as before.
+
 ## Country data and fallback
 
 The homepage and destination page both use one shared function, `getCountries()`, in `country-data.js`:
@@ -97,9 +105,10 @@ No API keys, packages or build tools are required.
 | `passport.html`, `passport.js` | Digital Passport page |
 | `passport-storage.js` | Shared `localStorage` helpers for passport stamps |
 | `discover.html`, `discover.js` | Infinite Discovery scenes, hotspots and navigation |
+| `founders.js` | The Founder's Destination Easter egg popup |
 | `theme.js` | Day and Night Mode toggle |
 | `style.css` | All styles (emerald, gold and ivory palette; Cinzel and Poppins fonts) |
-| `assets/` | Hero images and Infinite Discovery photos |
+| `assets/` | Hero images, Infinite Discovery photos and Founder's Destination photos |
 
 ## Data sources and credits
 
@@ -120,6 +129,13 @@ No API keys, packages or build tools are required.
 | [Boulders Beach Penguins](https://commons.wikimedia.org/wiki/File:Simon%E2%80%99s_Town_(ZA),_Boulders_Beach,_Penguin_Colony_--_2024_--_3415.jpg) | Dietmar Rabich | CC BY-SA 4.0 |
 | [Ndebele Painted Art](https://commons.wikimedia.org/wiki/File:Ndebele_Architecture.jpg) | Angela Abel | CC BY 4.0 |
 | [Kruger National Park](https://commons.wikimedia.org/wiki/File:Kruger_National_Park_(ZA),_Elefant_--_2024_--_0649.jpg) | Dietmar Rabich | CC BY-SA 4.0 |
+
+- **Founder's Destination photos:** two photos taken on July 23, 2016 from the same spot on the South Street Bridge, overlooking the Schuylkill River. The skyline includes One Liberty Place, Two Liberty Place and the Comcast Center. They are resized to 1280px wide and stored in `assets/founders/`.
+
+| Photo | Author | License |
+|---|---|---|
+| [Day: Philadelphia from South Street Bridge July 2016 panorama 1](https://commons.wikimedia.org/wiki/File:Philadelphia_from_South_Street_Bridge_July_2016_panorama_1.jpg) | King of Hearts (Wikimedia Commons) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Night: Philadelphia from South Street Bridge July 2016 panorama 3](https://commons.wikimedia.org/wiki/File:Philadelphia_from_South_Street_Bridge_July_2016_panorama_3.jpg) | King of Hearts (Wikimedia Commons) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
 ## Limitations
 
