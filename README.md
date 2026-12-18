@@ -12,7 +12,8 @@ DreamTeem Global is a travel-agency style country explorer built with semantic H
 
 ### Core country explorer
 
-- Browse 250 destinations loaded from the local `data.json` dataset
+- Browse 250 destinations loaded live from the free [countries.dev](https://countries.dev) API, with the local `data.json` file as an automatic fallback (see [Country data and fallback](#country-data-and-fallback))
+- A note under the search results says which source is in use: "Live data from countries.dev", or a highlighted message when saved data is shown
 - Search destinations by name
 - Filter by region (Africa, Americas, Asia, Europe, Oceania, Antarctic)
 - Pagination (12 destinations per page)
@@ -54,9 +55,23 @@ DreamTeem Global is a travel-agency style country explorer built with semantic H
 - Works with mouse, touch and keyboard. Every hotspot is also listed as a text button under **In This Photo**.
 - Hotspots were placed by hand. **The app does not use automatic object recognition.**
 
+## Country data and fallback
+
+The homepage and destination page both use one shared function, `getCountries()`, in `country-data.js`:
+
+1. It requests `https://countries.dev/countries` with `fetch()` and `async`/`await`. The API is free, needs no key, and allows browser requests (CORS).
+2. It checks that the response is a list of countries with names, codes and flags.
+3. It **normalizes** each country, so the API data has the same field names and types as `data.json`. Missing values (for example, no capital or no land borders) get safe defaults.
+4. If the API fails, returns an error, sends unexpected data, or takes more than 8 seconds, a `try...catch` loads `data.json` instead and normalizes it the same way.
+5. The page shows which source was used. If both sources fail, the page asks the user to refresh.
+
+`data.json` is kept exactly as supplied with the Frontend Mentor challenge.
+
+If a flag image link is broken, the page swaps in a backup from flagcdn.com, the same source `data.json` uses for its flags.
+
 ## How to run it locally
 
-The pages load `data.json` with `fetch()`, which browsers block when you open a file directly (`file://`). Use a small local web server:
+The pages load data with `fetch()`, which browsers block when you open a file directly (`file://`). Use a small local web server:
 
 1. Clone the repository:
    ```
@@ -74,6 +89,7 @@ No API keys, packages or build tools are required.
 
 | File | Purpose |
 |---|---|
+| `country-data.js` | Shared country loader: live API, data.json fallback, normalization, source note, flag backup |
 | `index.html`, `script.js` | Homepage: hero, passport counter, search, region filter, pagination |
 | `destination.html`, `destination.js` | Destination details, border countries, passport stamp button, Infinite Discovery card |
 | `currency.js` | Currency list and USD converter |
@@ -87,8 +103,9 @@ No API keys, packages or build tools are required.
 
 ## Data sources and credits
 
-- **Country data:** the `data.json` file supplied with the Frontend Mentor challenge (originally from the REST Countries API).
-- **Flags:** image links in `data.json`, served by [flagcdn.com](https://flagcdn.com).
+- **Country data (live):** [countries.dev](https://countries.dev), endpoint `https://countries.dev/countries`. Free, no API key.
+- **Country data (fallback):** the `data.json` file supplied with the Frontend Mentor challenge (originally from the REST Countries API).
+- **Flags:** image links from the country data, mostly served by [flagcdn.com](https://flagcdn.com), which is also the backup source.
 - **Exchange rates:** [Rates By Exchange Rate API](https://www.exchangerate-api.com), using the free open endpoint `https://open.er-api.com/v6/latest/USD`. It needs no API key. Its [terms](https://www.exchangerate-api.com/terms) require attribution, which appears on every destination page.
 - **Hotel searches:** links to [Booking.com](https://www.booking.com), [Expedia](https://www.expedia.com), [Hotels.com](https://www.hotels.com) and [Tripadvisor](https://www.tripadvisor.com). DreamTeem Global is not affiliated with these sites.
 - **Infinite Discovery photos:** Wikimedia Commons, resized to 1280px wide for the web. Credits and licenses are also listed on `discover.html`.
@@ -106,8 +123,11 @@ No API keys, packages or build tools are required.
 
 ## Limitations
 
-- **The REST Countries API version this project first used was deprecated**, so the site uses the static `data.json` file. That data is a snapshot and may be out of date (for example, population figures).
-- **Some currency codes in `data.json` are retired.** Examples: Belarus `BYR`, Mauritania `MRO`, São Tomé and Príncipe `STD`, Venezuela `VEF`. A few others have no exchange rates at all, such as `KPW`, `CKD` and `PND`. For these, the converter says a rate is not available instead of guessing. (Belarus also lists the current `BYN`, which works.)
+- **The REST Countries API version this project first used was deprecated.** The site now uses countries.dev instead. When tested in December 2026, its values (population, capitals, currencies, borders) matched `data.json`, so "live" means a working online source, not necessarily newer numbers.
+- **When the API is unavailable**, the site shows `data.json`, which is a fixed snapshot and may be out of date.
+- **Afghanistan's flag:** in December 2026 the API's flag link for Afghanistan was broken (HTTP 400), so the backup image from flagcdn.com is shown. That backup is the same flag that `data.json` uses.
+- **The site downloads the full country list (about 330 KB) on each page load**, because the destination page needs every country to name its border countries.
+- **Some currency codes in the country data are retired.** Examples: Belarus `BYR`, Mauritania `MRO`, São Tomé and Príncipe `STD`, Venezuela `VEF`. A few others have no exchange rates at all, such as `KPW`, `CKD` and `PND`. For these, the converter says a rate is not available instead of guessing. (Belarus also lists the current `BYN`, which works.)
 - **Exchange rates update about once a day** and are for reference only, not for real transactions. To respect the free service, rates are cached in `localStorage` until the provider's next update.
 - **The hotel links open third-party searches.** Results, prices and availability come from those websites and can change.
 - **Infinite Discovery is curated by hand** and covers South Africa only. Hotspot positions and facts are written manually.
@@ -119,7 +139,8 @@ No API keys, packages or build tools are required.
 - Let travelers add notes or photos to their passport stamps
 - Export or share the passport as an image
 - Map retired currency codes to their replacements once the official conversion rules are confirmed
-- Move country data to a maintained, key-free API if a suitable one becomes available
+- Cache the live country list in `localStorage` for a few hours, so moving between pages is faster
+- Use the API's single-country endpoint (`/countries/alpha/{code}`) on destination pages that don't need border names
 - Add automated accessibility testing (for example, axe) to the workflow
 
 ## What I practiced
