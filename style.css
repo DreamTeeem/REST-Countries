@@ -1353,3 +1353,458 @@ body.night-mode .hotel-site,
 body.night-mode .hotel-cta {
     color: #C6A76A;
 }
+
+/* Infinite Discovery link card (South Africa destination page) */
+
+.discover-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 25px;
+    align-items: center;
+}
+
+.discover-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #C6A76A;
+}
+
+.discover-card .btn-primary:focus-visible {
+    outline-color: #143D35;
+}
+
+@media (max-width: 768px) {
+
+    .discover-card {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Infinite Discovery page */
+
+.discover-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0 60px;
+}
+
+.discover-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.discover-toolbar .back-link {
+    margin-bottom: 0;
+    background-color: transparent;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.discover-toolbar .back-link:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.discover-toolbar .back-link:disabled:hover {
+    background-color: transparent;
+    color: #143D35;
+}
+
+.back-link:focus-visible {
+    outline: 3px solid #C6A76A;
+    outline-offset: 4px;
+}
+
+.discover-trail {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    margin: 20px 0 10px;
+    font-size: 14px;
+}
+
+.discover-trail li:not(:last-child)::after {
+    content: "\203A";
+    margin-left: 6px;
+    color: #C6A76A;
+}
+
+.discover-trail button {
+    background: none;
+    border: none;
+    padding: 2px 0;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.discover-trail button:focus-visible {
+    outline: 3px solid #C6A76A;
+    outline-offset: 2px;
+}
+
+.discover-trail [aria-current] {
+    font-weight: 600;
+    color: #143D35;
+}
+
+.discover-kicker {
+    font-family: var(--heading-font);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #C6A76A;
+    margin: 0 0 15px;
+}
+
+.discover-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.scene-frame {
+    position: relative;
+    margin: 0;
+    border: 2px solid #C6A76A;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #143D35;
+}
+
+.scene-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* The hotspot layer covers the photo exactly (not the caption) */
+.scene-photo {
+    position: relative;
+}
+
+.scene-hotspots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.hotspot-dot {
+    position: absolute;
+    inset: 6px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: #C6A76A;
+    border: 3px solid #FAF7F0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    color: #143D35;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.hotspot-dot::after {
+    content: "+";
+}
+
+.hotspot-explore .hotspot-dot {
+    background-color: #143D35;
+    border-color: #C6A76A;
+    color: #C6A76A;
+}
+
+.hotspot-explore .hotspot-dot::after {
+    content: "\2192";
+    font-size: 16px;
+}
+
+/* Gentle pulse so hotspots are easy to notice */
+.hotspot::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    border: 2px solid #C6A76A;
+    animation: hotspot-pulse 2s ease-out infinite;
+}
+
+@keyframes hotspot-pulse {
+    from {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.hotspot-label {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 4px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: rgba(20, 61, 53, 0.92);
+    color: #FAF7F0;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.hotspot:hover .hotspot-label,
+.hotspot:focus-visible .hotspot-label {
+    opacity: 1;
+}
+
+.hotspot:focus-visible {
+    outline: 3px solid #FAF7F0;
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+.scene-credit {
+    padding: 8px 14px;
+    min-height: 34px;
+    font-size: 12px;
+    color: #E5D4B8;
+    background-color: #143D35;
+}
+
+.scene-credit a {
+    text-decoration: underline;
+}
+
+.scene-credit a:focus-visible {
+    outline: 2px solid #C6A76A;
+    outline-offset: 2px;
+}
+
+.scene-panel {
+    padding: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #C6A76A;
+    border-radius: 12px;
+}
+
+.scene-panel h1 {
+    margin: 0 0 15px;
+    font-size: clamp(26px, 3vw, 34px);
+}
+
+.scene-panel h1:focus {
+    outline: none;
+}
+
+.scene-panel h1:focus-visible {
+    outline: 3px solid #C6A76A;
+    outline-offset: 4px;
+}
+
+.hotspot-info:not(:empty) {
+    margin: 15px 0;
+    padding: 15px 18px;
+    background-color: #FAF7F0;
+    border-left: 4px solid #C6A76A;
+    border-radius: 6px;
+}
+
+.hotspot-info h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.hotspot-info p {
+    margin: 0;
+}
+
+.scene-subheading {
+    font-size: 18px;
+    margin: 20px 0 10px;
+}
+
+.hotspot-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.hotspot-list-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    background-color: transparent;
+    border: 1px solid #C6A76A;
+    border-radius: 8px;
+    color: #143D35;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hotspot-list-btn span {
+    font-size: 13px;
+}
+
+.hotspot-list-btn:hover {
+    background-color: #143D35;
+    color: #C6A76A;
+}
+
+.hotspot-list-btn:focus-visible,
+.related-card:focus-visible,
+.photo-credits summary:focus-visible {
+    outline: 3px solid #C6A76A;
+    outline-offset: 3px;
+}
+
+.related-scenes {
+    margin-top: 40px;
+}
+
+.related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+}
+
+.related-card {
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border: 1px solid #C6A76A;
+    border-radius: 12px;
+    color: #143D35;
+    cursor: pointer;
+    text-align: left;
+    transition: box-shadow 0.3s ease;
+}
+
+.related-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.related-card span {
+    display: block;
+    padding: 12px 15px;
+    font-family: var(--heading-font);
+    font-weight: 700;
+}
+
+.related-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.discover-note {
+    margin: 35px 0 15px;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.photo-credits {
+    font-size: 14px;
+    padding: 15px 20px;
+    border: 1px solid #C6A76A;
+    border-radius: 10px;
+}
+
+.photo-credits summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.photo-credits a {
+    text-decoration: underline;
+}
+
+.photo-credits li {
+    margin: 6px 0;
+}
+
+@media (max-width: 900px) {
+
+    .discover-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hotspot::before {
+        animation: none;
+    }
+
+}
+
+/* Night Mode discovery */
+
+body.night-mode .scene-panel,
+body.night-mode .related-card {
+    background-color: #102C26;
+    color: #FAF7F0;
+}
+
+body.night-mode .related-card span {
+    color: #C6A76A;
+}
+
+body.night-mode .hotspot-info:not(:empty) {
+    background-color: #0B1715;
+}
+
+body.night-mode .hotspot-list-btn {
+    color: #C6A76A;
+}
+
+body.night-mode .hotspot-list-btn:hover {
+    background-color: #C6A76A;
+    color: #102C26;
+}
+
+body.night-mode .discover-trail [aria-current] {
+    color: #C6A76A;
+}
+
+body.night-mode .discover-toolbar .back-link:disabled:hover {
+    color: #C6A76A;
+}

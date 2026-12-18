@@ -36,6 +36,7 @@ async function loadDestination() {
         setupPassportButton(country);
         setupCurrencySection(country);
         setupAccommodations(country);
+        displayDiscoveryLink(country);
         document.title = `DreamTeem Global | ${country.name}`;
 
     } catch (error) {
@@ -203,6 +204,48 @@ function displayBorderCountries(country, countries) {
     });
 
 }
+// Infinite Discovery: destinations that have a visual exploration.
+// South Africa is the first one; more can be added to this object.
+const discoveryPages = {
+    ZAF: {
+        page: 'discover.html',
+        image: 'assets/discovery/cape-town-bo-kaap.jpg'
+    }
+};
+
+function displayDiscoveryLink(country) {
+
+    const discovery = discoveryPages[country.alpha3Code];
+
+    if (!discovery) {
+        return;
+    }
+
+    const section = document.createElement('section');
+
+    section.className = 'travel-section discover-card';
+    section.setAttribute('aria-labelledby', 'discover-title');
+
+    section.innerHTML = `
+        <img alt="">
+        <div>
+            <h2 id="discover-title">Infinite Discovery</h2>
+            <p></p>
+            <a class="btn-primary">Start Exploring</a>
+        </div>
+    `;
+
+    section.querySelector('img').src = discovery.image;
+    section.querySelector('p').textContent =
+        `Step inside ${country.name} through photographs. Select mountains, plants, wildlife and art to uncover related places and stories.`;
+    section.querySelector('a').href = discovery.page;
+
+    // Place it just before "Continue Your Journey"
+    const borderSection = document.querySelector('.border-section');
+    borderSection.before(section);
+
+}
+
 // Digital Passport: collect a stamp for this destination
 function setupPassportButton(country) {
 
