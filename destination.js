@@ -8,7 +8,6 @@ const urlParams = new URLSearchParams(window.location.search);
 
 const countryCode = urlParams.get('code');
 
-console.log(countryCode);
 async function loadDestination() {
 
     destinationStatus.textContent = 'Loading destination...';
@@ -32,7 +31,6 @@ async function loadDestination() {
 
         destinationStatus.textContent = '';
 
-        displayDestination(country);
         displayDestination(country);
         displayBorderCountries(country, countries);
         document.title = `DreamTeem Global | ${country.name}`;
