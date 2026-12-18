@@ -1,4 +1,4 @@
-console.log('Theme file loaded');
+
 const themeToggle = document.getElementById('theme-toggle');
 
 function applyTheme(isNightMode) {
