@@ -5,8 +5,8 @@
 DreamTeem Global is a travel-agency style country explorer built with semantic HTML5, CSS3 and vanilla JavaScript. It is my Per Scholas cumulative HTML, CSS and JavaScript assessment, based on the [Frontend Mentor](https://www.frontendmentor.io) "REST Countries API with color theme switcher" challenge.
 
 - **Developer:** Fatima Edmonds
-- **Repository:** https://github.com/DreamTeeem/dreamteem-global
-- **Live site:** _add your GitHub Pages URL here_
+- **Repository:** https://github.com/DreamTeeem/REST-Countries
+- **Live site:** https://dreamteeem.github.io/REST-Countries/
 
 ## Features
 
@@ -60,8 +60,8 @@ The pages load `data.json` with `fetch()`, which browsers block when you open a 
 
 1. Clone the repository:
    ```
-   git clone https://github.com/DreamTeeem/dreamteem-global.git
-   cd dreamteem-global
+   git clone https://github.com/DreamTeeem/REST-Countries.git
+   cd REST-Countries
    ```
 2. Start a local server, using either option:
    - **VS Code:** install the Live Server extension, right-click `index.html`, then choose **Open with Live Server**
