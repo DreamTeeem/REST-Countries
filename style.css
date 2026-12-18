@@ -500,3 +500,78 @@ a {
 .countries-grid {
     margin-top: 0;
 }
+/* DreamTeem Global Night Mode */
+
+body.night-mode {
+    background-color: #0B1715;
+    color: #FAF7F0;
+}
+
+.night-mode h1,
+.night-mode h2,
+.night-mode h3 {
+    color: #C6A76A;
+}
+
+.night-mode .site-header,
+.night-mode .site-footer {
+    background-color: #102C26;
+}
+
+.night-mode .hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.05)
+        ),
+        url('./assets/hero-night.png');
+}
+
+.night-mode .hero h1,
+.night-mode .hero p {
+    color: #FAF7F0;
+}
+
+.night-mode .passport-spotlight {
+    background-color: #102C26;
+    border-color: #C6A76A;
+}
+/* Night Mode contrast corrections */
+
+body.night-mode .country-card,
+body.night-mode .country-card .country-info {
+    background-color: #102C26;
+    color: #FAF7F0;
+}
+
+body.night-mode .country-info p,
+body.night-mode .country-info span,
+body.night-mode .country-info strong {
+    color: #FAF7F0;
+}
+
+body.night-mode .country-card h3 {
+    color: #C6A76A;
+}
+
+body.night-mode .country-card .destination-link {
+    background-color: #C6A76A;
+    color: #102C26;
+}
+
+body.night-mode .region-filters .region-btn {
+    color: #C6A76A;
+}
+
+body.night-mode .region-filters .region-btn.active,
+body.night-mode .region-filters .region-btn:hover {
+    background-color: #C6A76A;
+    color: #102C26;
+}
+
+body.night-mode .search-container #country-search {
+    background-color: #102C26;
+    color: #FAF7F0;
+    border-color: #C6A76A;
+}
