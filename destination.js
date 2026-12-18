@@ -33,6 +33,7 @@ async function loadDestination() {
 
         displayDestination(country);
         displayBorderCountries(country, countries);
+        setupPassportButton(country);
         document.title = `DreamTeem Global | ${country.name}`;
 
     } catch (error) {
@@ -59,6 +60,16 @@ function displayDestination(country) {
                 <p><strong>Languages:</strong> <span id="languages"></span></p>
                 <p><strong>Currencies:</strong> <span id="currencies"></span></p>
                 <p><strong>Top Level Domain:</strong> <span id="domain"></span></p>
+
+                <div class="passport-action">
+
+                    <button type="button" id="collect-stamp" class="btn-primary">
+                        Collect Passport Stamp
+                    </button>
+
+                    <p id="stamp-status" role="status"></p>
+
+                </div>
 
             </div>
 
@@ -136,6 +147,47 @@ function displayBorderCountries(country, countries) {
         }
 
     });
+
+}
+// Digital Passport: collect a stamp for this destination
+function setupPassportButton(country) {
+
+    const stampButton = document.getElementById('collect-stamp');
+    const stampStatus = document.getElementById('stamp-status');
+
+    function updateStampButton() {
+
+        if (hasPassportStamp(country.alpha3Code)) {
+            stampButton.textContent = 'Passport Stamp Collected';
+            stampButton.disabled = true;
+        }
+
+    }
+
+    stampButton.addEventListener('click', () => {
+
+        const collected = collectPassportStamp(country);
+
+        if (collected) {
+            stampStatus.innerHTML = '';
+            stampStatus.append(
+                `${country.name} stamp added to your passport! `
+            );
+
+            const passportLink = document.createElement('a');
+            passportLink.href = 'passport.html';
+            passportLink.textContent = 'View passport';
+            stampStatus.appendChild(passportLink);
+        } else {
+            stampStatus.textContent =
+                'This stamp is already in your passport.';
+        }
+
+        updateStampButton();
+
+    });
+
+    updateStampButton();
 
 }
 loadDestination();
