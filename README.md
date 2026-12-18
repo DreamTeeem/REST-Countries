@@ -1,100 +1,127 @@
-# Frontend Mentor - REST Countries API with color theme switcher
+# DreamTeem Global
 
-![Design preview for the REST Countries API with color theme switcher coding challenge](./design/desktop-preview.jpg)
+**Explore the World, One Stamp at a Time.**
 
-## Welcome! 👋
+DreamTeem Global is a travel-agency style country explorer built with semantic HTML5, CSS3 and vanilla JavaScript. It is my Per Scholas cumulative HTML, CSS and JavaScript assessment, based on the [Frontend Mentor](https://www.frontendmentor.io) "REST Countries API with color theme switcher" challenge.
 
-Thanks for checking out this front-end coding challenge.
+- **Developer:** Fatima Edmonds
+- **Repository:** https://github.com/DreamTeeem/dreamteem-global
+- **Live site:** _add your GitHub Pages URL here_
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Features
 
-**To do this challenge, you need a good understanding of HTML, CSS, and JavaScript.**
+### Core country explorer
 
-## The challenge
+- Browse 250 destinations loaded from the local `data.json` dataset
+- Search destinations by name
+- Filter by region (Africa, Americas, Asia, Europe, Oceania, Antarctic)
+- Pagination (12 destinations per page)
+- Destination detail page with native name, capital, population, region, subregion, languages, currencies and top-level domain
+- Border country links to continue the journey to neighboring destinations
+- Day and Night Mode, saved in `localStorage` so it stays the same on every page
+- Responsive layouts for mobile, tablet and desktop
 
-Your challenge is to integrate with the [REST Countries API](https://restcountries.com) to pull country data and display it like in the designs.
+### Digital Passport
 
-You can use any JavaScript framework/library on the front-end such as [React](https://reactjs.org) or [Vue](https://vuejs.org). You also have complete control over which packages you use to do things like make HTTP requests or style your project.
+- Collect a virtual stamp from any destination page with **Collect Passport Stamp**
+- Each stamp records the date it was collected
+- Duplicate stamps are prevented. Once a stamp is collected, the button changes to **Passport Stamp Collected**
+- Stamps are stored in `localStorage` (key: `dreamteem-passport`)
+- The homepage shows the total number of destinations explored
+- `passport.html` is styled like a luxury passport: an emerald and gold cover, a traveler record (destinations, regions, first and latest stamp), and ink-style stamps that link back to each destination
+- A **Reset Passport** button (with a confirmation step) clears all stamps
+- Supports Day and Night Mode
 
-Your users should be able to:
+### Currency Comparison
 
-- See all countries from the API on the homepage
-- Search for a country using an `input` field
-- Filter countries by region
-- Click on a country to see more detailed information on a separate page
-- Click through to the border countries on the detail page
-- Toggle the color scheme between light and dark mode *(optional)*
+- Shows each destination's currency name, code and symbol
+- Converts any US dollar amount into the local currency. Destinations with more than one currency get a dropdown
+- Uses live rates and shows the date they were last updated
+- If rates cannot be loaded, or a currency is not supported, a clear message appears instead. **Rates are never estimated or made up.**
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+### Plan Your Stay
 
-**⚠️ NOTE ⚠️: Sometimes the REST Countries API can go down. We've added a `data.json` file with all the country data if you prefer to use that instead. However, please be aware that the data in the JSON file might not be up-to-date.**
+- Links to live hotel searches on Booking.com, Expedia, Hotels.com and Tripadvisor
+- Choose to search the capital city or the whole country
+- No hotel names, prices, rankings or availability are shown or invented. Each link opens that website's own search results in a new tab.
 
-## Where to find everything
+### Infinite Discovery (South Africa)
 
-Your task is to build out the project to the designs inside the `/design` folder. 
+- Start from the **Infinite Discovery** card on the South Africa destination page, or open `discover.html`
+- Eight connected photo scenes: Bo-Kaap (Cape Town), Table Mountain, the mountain plateau, the king protea, the Cape sugarbird, Boulders Beach penguins, Ndebele painted art and a Kruger National Park elephant
+- Select hotspots on each photo to open a related scene or reveal a fact
+- **Related Discoveries** gallery, a **Back** button, a breadcrumb trail and **Return to South Africa**
+- Works with mouse, touch and keyboard. Every hotspot is also listed as a text button under **In This Photo**.
+- Hotspots were placed by hand. **The app does not use automatic object recognition.**
 
-In this challenge, you will find mobile and desktop designs in light and dark mode color schemes for both pages.
+## How to run it locally
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+The pages load `data.json` with `fetch()`, which browsers block when you open a file directly (`file://`). Use a small local web server:
 
-If you would like the design files (we provide Sketch & Figma versions) to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+1. Clone the repository:
+   ```
+   git clone https://github.com/DreamTeeem/dreamteem-global.git
+   cd dreamteem-global
+   ```
+2. Start a local server, using either option:
+   - **VS Code:** install the Live Server extension, right-click `index.html`, then choose **Open with Live Server**
+   - **Python:** run `python -m http.server 5500`, then open http://localhost:5500
+3. To deploy, push to GitHub and enable GitHub Pages for the branch. No build step is needed.
 
-There are no assets for this challenge, as the country flags will be pulled from the [REST Countries API](https://restcountries.com) and you can use an icon font library for the icons.
+No API keys, packages or build tools are required.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+## Project structure
 
-## Building your project
+| File | Purpose |
+|---|---|
+| `index.html`, `script.js` | Homepage: hero, passport counter, search, region filter, pagination |
+| `destination.html`, `destination.js` | Destination details, border countries, passport stamp button, Infinite Discovery card |
+| `currency.js` | Currency list and USD converter |
+| `accommodations.js` | Hotel search links |
+| `passport.html`, `passport.js` | Digital Passport page |
+| `passport-storage.js` | Shared `localStorage` helpers for passport stamps |
+| `discover.html`, `discover.js` | Infinite Discovery scenes, hotspots and navigation |
+| `theme.js` | Day and Night Mode toggle |
+| `style.css` | All styles (emerald, gold and ivory palette; Cinzel and Poppins fonts) |
+| `assets/` | Hero images and Infinite Discovery photos |
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+## Data sources and credits
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- **Country data:** the `data.json` file supplied with the Frontend Mentor challenge (originally from the REST Countries API).
+- **Flags:** image links in `data.json`, served by [flagcdn.com](https://flagcdn.com).
+- **Exchange rates:** [Rates By Exchange Rate API](https://www.exchangerate-api.com), using the free open endpoint `https://open.er-api.com/v6/latest/USD`. It needs no API key. Its [terms](https://www.exchangerate-api.com/terms) require attribution, which appears on every destination page.
+- **Hotel searches:** links to [Booking.com](https://www.booking.com), [Expedia](https://www.expedia.com), [Hotels.com](https://www.hotels.com) and [Tripadvisor](https://www.tripadvisor.com). DreamTeem Global is not affiliated with these sites.
+- **Infinite Discovery photos:** Wikimedia Commons, resized to 1280px wide for the web. Credits and licenses are also listed on `discover.html`.
 
-## Deploying your project
+| Scene | Author | License |
+|---|---|---|
+| [Bo-Kaap, Cape Town](https://commons.wikimedia.org/wiki/File:Bo-Kaap,_Cape_Town_-_BoKaap3893.jpg) | lumoplank | CC0 1.0 |
+| [Table Mountain](https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain_--_2024_--_3437.jpg) | Dietmar Rabich | CC BY-SA 4.0 |
+| [On Top of Table Mountain](https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain_--_2024_--_2825.jpg) | Dietmar Rabich | CC BY-SA 4.0 |
+| [King Protea](https://commons.wikimedia.org/wiki/File:Protea_cynaroides_-_King_Protea_-_SA_national_flower_(36204827370).jpg) | Derek Keats | CC BY 2.0 |
+| [Cape Sugarbird](https://commons.wikimedia.org/wiki/File:Cape_Sugarbird,_Promerops_cafer_at_Kirstenbosch_National_Botanical_Garden,_Cape_Town,_South_Africa._(44738890164).jpg) | Derek Keats | CC BY 2.0 |
+| [Boulders Beach Penguins](https://commons.wikimedia.org/wiki/File:Simon%E2%80%99s_Town_(ZA),_Boulders_Beach,_Penguin_Colony_--_2024_--_3415.jpg) | Dietmar Rabich | CC BY-SA 4.0 |
+| [Ndebele Painted Art](https://commons.wikimedia.org/wiki/File:Ndebele_Architecture.jpg) | Angela Abel | CC BY 4.0 |
+| [Kruger National Park](https://commons.wikimedia.org/wiki/File:Kruger_National_Park_(ZA),_Elefant_--_2024_--_0649.jpg) | Dietmar Rabich | CC BY-SA 4.0 |
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+## Limitations
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+- **The REST Countries API version this project first used was deprecated**, so the site uses the static `data.json` file. That data is a snapshot and may be out of date (for example, population figures).
+- **Some currency codes in `data.json` are retired.** Examples: Belarus `BYR`, Mauritania `MRO`, São Tomé and Príncipe `STD`, Venezuela `VEF`. A few others have no exchange rates at all, such as `KPW`, `CKD` and `PND`. For these, the converter says a rate is not available instead of guessing. (Belarus also lists the current `BYN`, which works.)
+- **Exchange rates update about once a day** and are for reference only, not for real transactions. To respect the free service, rates are cached in `localStorage` until the provider's next update.
+- **The hotel links open third-party searches.** Results, prices and availability come from those websites and can change.
+- **Infinite Discovery is curated by hand** and covers South Africa only. Hotspot positions and facts are written manually.
+- **Passport stamps are saved in one browser only.** They don't sync between devices, and clearing site data removes them.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+## Future improvements
 
-## Create a custom `README.md`
+- Add Infinite Discovery journeys for more destinations by adding entries to `discoveryPages` (in `destination.js`) and scenes in a similar data file
+- Let travelers add notes or photos to their passport stamps
+- Export or share the passport as an image
+- Map retired currency codes to their replacements once the official conversion rules are confirmed
+- Move country data to a maintained, key-free API if a suitable one becomes available
+- Add automated accessibility testing (for example, axe) to the workflow
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+## What I practiced
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
-
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+Semantic HTML, responsive CSS (Grid, Flexbox and media queries), DOM manipulation, event listeners, arrays and objects, `async`/`await` with `fetch()`, error handling with `try`/`catch`, `localStorage`, URL parameters, and accessibility (labels, `aria-live` status messages, keyboard focus and reduced motion).
