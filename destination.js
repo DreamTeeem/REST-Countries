@@ -35,6 +35,7 @@ async function loadDestination() {
         displayBorderCountries(country, countries);
         setupPassportButton(country);
         setupCurrencySection(country);
+        setupAccommodations(country);
         document.title = `DreamTeem Global | ${country.name}`;
 
     } catch (error) {
@@ -101,6 +102,26 @@ function displayDestination(country) {
             <p class="source-note" id="currency-source">
                 <span id="rate-date"></span>
                 <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+            </p>
+
+        </section>
+
+        <section class="travel-section" aria-labelledby="stay-title">
+
+            <h2 id="stay-title">Plan Your Stay</h2>
+
+            <p>Compare accommodations on trusted travel websites.</p>
+
+            <div class="converter-field stay-field">
+                <label for="stay-place">Where would you like to stay?</label>
+                <select id="stay-place"></select>
+            </div>
+
+            <ul id="hotel-links" class="hotel-links"></ul>
+
+            <p class="source-note">
+                Links open each website's own live search. DreamTeem Global does not
+                set prices or check availability, and is not affiliated with these websites.
             </p>
 
         </section>

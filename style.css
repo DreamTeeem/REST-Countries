@@ -1283,3 +1283,73 @@ body.night-mode .converter-field select {
     color: #FAF7F0;
     border-color: #C6A76A;
 }
+
+/* Vacation accommodations */
+
+.stay-field {
+    max-width: 420px;
+    margin: 20px 0;
+}
+
+.hotel-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+}
+
+.hotel-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 20px;
+    border: 1px solid #C6A76A;
+    border-radius: 10px;
+    background-color: #FAF7F0;
+    transition: all 0.3s ease;
+}
+
+.hotel-site {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    font-weight: 700;
+    color: #143D35;
+}
+
+.hotel-description {
+    font-size: 14px;
+}
+
+.hotel-cta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-weight: 600;
+    color: #143D35;
+}
+
+.hotel-link:hover {
+    background-color: #143D35;
+    color: #FAF7F0;
+}
+
+.hotel-link:hover .hotel-site,
+.hotel-link:hover .hotel-cta {
+    color: #C6A76A;
+}
+
+.hotel-link:focus-visible {
+    outline: 3px solid #C6A76A;
+    outline-offset: 4px;
+}
+
+body.night-mode .hotel-link {
+    background-color: #0B1715;
+}
+
+body.night-mode .hotel-site,
+body.night-mode .hotel-cta {
+    color: #C6A76A;
+}
