@@ -13,13 +13,13 @@ async function loadDestination() {
     destinationStatus.textContent = 'Loading destination...';
 
     try {
-        const response = await fetch('./data.json');
+        // getCountries() is in country-data.js (live API with data.json fallback).
+        // We load every country so border country names can be shown.
+        const result = await getCountries();
 
-        if (!response.ok) {
-            throw new Error('Unable to load destination data');
-        }
+        const countries = result.countries;
 
-        const countries = await response.json();
+        displayDataSource('data-source', result.source);
 
         const country = countries.find(
             item => item.alpha3Code === countryCode
@@ -141,8 +141,7 @@ function displayDestination(country) {
     `;
     const flag = document.querySelector('.destination-flag');
 
-    flag.src = country.flags.png;
-    flag.alt = `Flag of ${country.name}`;
+    setFlagImage(flag, country);
 
     document.getElementById('destination-name').textContent = country.name;
 
