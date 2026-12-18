@@ -670,3 +670,60 @@ body.night-mode .back-link:hover {
     background-color: #C6A76A;
     color: #102C26;
 }
+/* Continue Your Journey */
+
+.border-section {
+    margin-top: 35px;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border: 1px solid #C6A76A;
+    border-radius: 12px;
+}
+
+.border-section h2 {
+    margin-top: 0;
+}
+
+.border-countries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.border-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    border: 1px solid #C6A76A;
+    border-radius: 8px;
+    color: #143D35;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.border-link:hover {
+    background-color: #143D35;
+    color: #C6A76A;
+}
+
+.border-link:focus-visible {
+    outline: 3px solid #C6A76A;
+    outline-offset: 4px;
+}
+/* Night Mode border countries */
+
+body.night-mode .border-section {
+    background-color: #102C26;
+    color: #FAF7F0;
+}
+
+body.night-mode .border-link {
+    color: #C6A76A;
+}
+
+body.night-mode .border-link:hover {
+    background-color: #C6A76A;
+    color: #102C26;
+}

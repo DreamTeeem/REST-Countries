@@ -33,7 +33,8 @@ async function loadDestination() {
         destinationStatus.textContent = '';
 
         displayDestination(country);
-
+        displayDestination(country);
+        displayBorderCountries(country, countries);
         document.title = `DreamTeem Global | ${country.name}`;
 
     } catch (error) {
@@ -64,6 +65,17 @@ function displayDestination(country) {
             </div>
 
         </div>
+        <section class="border-section" aria-labelledby="border-title">
+
+    <h2 id="border-title">Continue Your Journey</h2>
+
+    <p>Explore neighboring destinations.</p>
+
+    <div id="border-countries" class="border-countries">
+        <!-- Border country links will be generated here -->
+    </div>
+
+</section>
     `;
     const flag = document.querySelector('.destination-flag');
 
@@ -90,6 +102,42 @@ function displayDestination(country) {
 
     document.getElementById('domain').textContent =
         country.topLevelDomain?.join(', ') || 'N/A';
+
+}
+function displayBorderCountries(country, countries) {
+
+    const borderContainer = document.getElementById('border-countries');
+
+    if (!country.borders || country.borders.length === 0) {
+
+        borderContainer.textContent =
+            'This destination has no land borders.';
+
+        return;
+    }
+
+    country.borders.forEach(borderCode => {
+
+        const borderCountry = countries.find(
+            item => item.alpha3Code === borderCode
+        );
+
+        if (borderCountry) {
+
+            const link = document.createElement('a');
+
+            link.classList.add('border-link');
+
+            link.textContent = borderCountry.name;
+
+            link.href =
+                `destination.html?code=${encodeURIComponent(borderCountry.alpha3Code)}`;
+
+            borderContainer.appendChild(link);
+
+        }
+
+    });
 
 }
 loadDestination();
